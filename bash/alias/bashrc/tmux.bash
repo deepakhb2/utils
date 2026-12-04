@@ -29,3 +29,27 @@ function tx-goto-session() {
     tmux attach-session -t "$session" || tmux new-session -s "$session" -c "$dir" "$@"
   fi
 }
+
+# Start (or reuse) a tmux session running claude in the current dir.
+# Usage: txn-claude PR Review      -> session "PR Review"
+#        txn-claude "General Questions"
+function txn-claude() {
+  if [ $# -eq 0 ]; then
+    echo "Usage: txn-claude <session name>" >&2
+    return 1
+  fi
+
+  local session="$*"
+  # tmux converts '.' and ':' in session names to '_'
+  session="${session//[.:]/_}"
+
+  if ! tmux has-session -t "=$session" 2>/dev/null; then
+    tmux new-session -d -s "$session" -c "$(pwd)" claude
+  fi
+
+  if [ -n "$TMUX" ]; then
+    tmux switch-client -t "=$session"
+  else
+    tmux attach-session -t "=$session"
+  fi
+}

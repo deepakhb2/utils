@@ -1,0 +1,32 @@
+TMUX SHORTCUTS   (prefix = Ctrl-a)       q = close this help
+
+SESSIONS
+  Ctrl-a d            Detach (session keeps running)
+  Ctrl-a :            Command prompt, then: kill-session
+  Ctrl-a s            List / switch sessions
+  Ctrl-a $            Rename session
+  Ctrl-a ( / )        Previous / next session
+
+WINDOWS
+  Ctrl-a c            New window
+  Ctrl-a &            Kill window (confirm y)
+  Ctrl-a n / p        Next / previous window
+  Ctrl-a ,            Rename window
+
+PANES
+  Ctrl-a |            Split side by side
+  Ctrl-a -            Split top / bottom
+  Ctrl-a x            Kill pane (confirm y)
+  Ctrl-a arrows       Move between panes
+  Ctrl-a j/k/h/l      Resize pane down/up/left/right (repeatable)
+  Ctrl-a m            Zoom pane (repeatable)
+
+OTHER
+  Ctrl-a r            Reload ~/.tmux.conf
+  Ctrl-a H            Show this help
+
+SHELL ALIASES
+  txn-claude <name>   New tmux session running claude
+  txa-s-t <name>      Attach to session
+  txk-s-t <name>      Kill session
+  txls                List sessions
