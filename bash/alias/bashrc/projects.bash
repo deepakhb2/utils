@@ -9,6 +9,7 @@ for project in $projects; do
     # alias ${dir}-nvim="cd $temppath;nvim"
     alias ${dir}-tmux="(cd \"$temppath\";tx-goto-session \"$bname\")"
     alias ${dir}-tmux-code="(cd \"$temppath\";code .;tx-goto-session \"$bname\")"
+    alias ${dir}-tmux-claude="(cd \"$temppath\";tx-goto-session \"$bname\" 'claude')"
     alias ${dir}-tmux-nvim="(cd \"$temppath\";tx-goto-session \"$bname\" 'nvim')"
     alias ${dir}-nvim="(cd \"$temppath\";tx-goto-session \"$bname\" 'nvim')"
   done
@@ -22,6 +23,7 @@ for dirPath in $dirPaths; do
   # alias ${bname}-nvim="cd $dirPath;nvim"
   alias ${bname}-tmux="(cd \"$dirPath\";tx-goto-session \"$bname\")"
   alias ${bname}-tmux-code="(cd \"$dirPath\";code .;tx-goto-session \"$bname\")"
+  alias ${bname}-tmux-claude="(cd \"$dirPath\";tx-goto-session \"$bname\" 'claude')"
   alias ${bname}-tmux-nvim="(cd \"$dirPath\";tx-goto-session \"$bname\" 'nvim')"
   alias ${bname}-nvim="(cd \"$dirPath\";tx-goto-session \"$bname\" 'nvim')"
 done
