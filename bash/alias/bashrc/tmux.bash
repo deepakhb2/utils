@@ -30,6 +30,27 @@ function tx-goto-session() {
   fi
 }
 
+# Create-or-attach a tmux session (tmux new-session -A -s <name> -c <path>).
+# Defaults: name = current dir basename, path = current dir.
+# Usage: txn-a                              -> session named after cwd, in cwd
+#        txn-a flexipay-card-projects       -> named session, in cwd
+#        txn-a flexipay-card-projects ~/projects/flexipay-card-projects/
+function txn-a() {
+  local dir="${2:-$(pwd)}"
+  dir="${dir/#\~/$HOME}"
+  local session="${1:-$(basename "$dir")}"
+  # tmux converts '.' and ':' in session names to '_'
+  session="${session//[.:]/_}"
+
+  if [ -n "$TMUX" ]; then
+    # new-session -A can't attach from inside tmux; create detached and switch
+    tmux has-session -t "=$session" 2>/dev/null || tmux new-session -d -s "$session" -c "$dir"
+    tmux switch-client -t "=$session"
+  else
+    tmux new-session -A -s "$session" -c "$dir"
+  fi
+}
+
 # Start (or reuse) a tmux session running claude in the current dir.
 # Usage: txn-claude PR Review      -> session "PR Review"
 #        txn-claude "General Questions"

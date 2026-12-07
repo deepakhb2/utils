@@ -26,6 +26,7 @@ OTHER
   Ctrl-a H            Show this help
 
 SHELL ALIASES
+  txn-a [name] [path] Create/attach session (default: cwd name + path)
   txn-claude <name>   New tmux session running claude
   txa-s-t <name>      Attach to session
   txk-s-t <name>      Kill session
