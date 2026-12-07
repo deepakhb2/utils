@@ -28,6 +28,7 @@ OTHER
 SHELL ALIASES
   txn-a [name] [path] Create/attach session (default: cwd name + path)
   txn-claude <name>   New tmux session running claude
+  txn-a-ai-utils <name> Session in cards-ai-utils running claude
   txa-s-t <name>      Attach to session
   txk-s-t <name>      Kill session
   txls                List sessions

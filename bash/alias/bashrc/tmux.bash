@@ -51,6 +51,30 @@ function txn-a() {
   fi
 }
 
+# Create-or-attach a tmux session in cards-ai-utils running claude.
+# Usage: txn-a-ai-utils <session name>
+function txn-a-ai-utils() {
+  if [ $# -eq 0 ]; then
+    echo "Usage: txn-a-ai-utils <session name>" >&2
+    return 1
+  fi
+
+  local dir="$HOME/projects/flexipay-card-projects/cards-ai-utils"
+  local session="$*"
+  # tmux converts '.' and ':' in session names to '_'
+  session="${session//[.:]/_}"
+
+  if ! tmux has-session -t "=$session" 2>/dev/null; then
+    tmux new-session -d -s "$session" -c "$dir" claude
+  fi
+
+  if [ -n "$TMUX" ]; then
+    tmux switch-client -t "=$session"
+  else
+    tmux attach-session -t "=$session"
+  fi
+}
+
 # Start (or reuse) a tmux session running claude in the current dir.
 # Usage: txn-claude PR Review      -> session "PR Review"
 #        txn-claude "General Questions"
