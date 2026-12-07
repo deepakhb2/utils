@@ -1,1 +1,1 @@
-alias sshdigitalocean="ssh root@46.101.7.145"
+alias sshlenovo="ssh deepakhb2@100.106.32.19"
